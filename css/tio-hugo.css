@@ -1,0 +1,271 @@
+
+/* ==========================================
+   UN AÑO NUEVO, UNA FAMILIA
+   DISEÑO DE LA CARTA PARA TIO HUGO
+========================================== */
+
+/* CONFIGURACION GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Georgia', serif;
+    color: #f5ead0;
+    background: linear-gradient(135deg, #061426, #102b49, #07182b);
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* FONDO DE PARTICULAS */
+
+#particulas {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.particula {
+    position: absolute;
+    bottom: -20px;
+    display: block;
+    border-radius: 50%;
+    background: #f4c76b;
+    box-shadow: 0 0 10px #f4c76b;
+    opacity: 0;
+    animation: flotar linear infinite;
+}
+
+@keyframes flotar {
+    0% {
+        transform: translateY(0) scale(0.5);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    85% {
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translateY(-110vh) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.contenedor-carta {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 65px 25px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ENCABEZADO */
+
+.encabezado-carta {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: aparecer 1.5s ease;
+}
+
+.etiqueta-superior {
+    display: inline-block;
+    color: #e9bd65;
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.encabezado-carta h1 {
+    color: #f5d58d;
+    font-size: clamp(32px, 6vw, 48px);
+    font-weight: normal;
+    text-shadow: 0 0 20px rgba(244, 196, 103, 0.3);
+}
+
+.separador {
+    width: 100px;
+    height: 2px;
+    margin: 25px auto;
+    background: linear-gradient(90deg, transparent, #e9bd65, transparent);
+}
+
+.subtitulo {
+    color: #d2c4a5;
+    font-size: 17px;
+    font-style: italic;
+}
+
+/* TARJETA DE LA CARTA */
+
+.carta {
+    position: relative;
+    padding: 55px 60px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(233, 189, 101, 0.4);
+    border-radius: 18px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(8px);
+    animation: aparecer 1.8s ease;
+}
+
+.decoracion-carta {
+    text-align: center;
+    color: #e9bd65;
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+/* TEXTO */
+
+.contenido-carta {
+    line-height: 2;
+    font-size: 17px;
+    color: #eee5d4;
+    text-align: justify;
+}
+
+.contenido-carta p {
+    margin-bottom: 22px;
+}
+
+/* DESPEDIDA */
+
+.despedida-carta {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.frase-final {
+    color: #f5d58d;
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.mensaje-anio {
+    color: #d2c4a5;
+    font-size: 16px;
+    font-style: italic;
+    margin-bottom: 30px;
+}
+
+.firma {
+    color: #f5d58d;
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+/* PIE DE PAGINA */
+
+.pie-carta {
+    text-align: center;
+    margin-top: 45px;
+}
+
+.pie-carta p {
+    color: #e9bd65;
+    letter-spacing: 5px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.boton-volver {
+    display: inline-block;
+    text-decoration: none;
+    color: #07182b;
+    background: linear-gradient(135deg, #f5d58d, #d8a84e);
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.boton-volver:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(233, 189, 101, 0.3);
+}
+
+/* ANIMACION DE APARICION */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ADAPTACION PARA CELULARES */
+
+@media (max-width: 700px) {
+
+    .contenedor-carta {
+        padding: 45px 16px;
+    }
+
+    .encabezado-carta {
+        margin-bottom: 30px;
+    }
+
+    .etiqueta-superior {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .subtitulo {
+        font-size: 15px;
+    }
+
+    .carta {
+        padding: 35px 23px;
+    }
+
+    .contenido-carta {
+        font-size: 15px;
+        line-height: 1.9;
+        text-align: left;
+    }
+
+    .contenido-carta p {
+        margin-bottom: 19px;
+    }
+
+    .frase-final {
+        font-size: 23px;
+    }
+
+    .mensaje-anio {
+        font-size: 14px;
+    }
+
+    .firma {
+        font-size: 17px;
+    }
+
+    .pie-carta p {
+        font-size: 11px;
+        letter-spacing: 3px;
+    }
+
+    .boton-volver {
+        padding: 13px 25px;
+    }
+}

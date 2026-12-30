@@ -1,0 +1,387 @@
+
+/* ==========================================
+   UN AÑO NUEVO, UNA FAMILIA
+   ESTILOS PRINCIPALES
+========================================== */
+
+
+/* ==========================================
+   1. CONFIGURACION GENERAL
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --azul-fondo: #071426;
+    --azul-profundo: #030b18;
+    --dorado: #e8bd65;
+    --dorado-claro: #ffe5a3;
+    --blanco: #ffffff;
+    --texto-suave: #c7cbd5;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            #142c49 0%,
+            var(--azul-fondo) 48%,
+            var(--azul-profundo) 100%
+        );
+    color: var(--blanco);
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+
+/* ==========================================
+   2. FONDO DECORATIVO
+========================================== */
+
+#fondo-estrellas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, #ffffff90 50%, transparent 100%),
+        radial-gradient(2px 2px at 80% 20%, #e8bd6590 50%, transparent 100%),
+        radial-gradient(1px 1px at 40% 80%, #ffffff80 50%, transparent 100%),
+        radial-gradient(2px 2px at 70% 70%, #ffffff70 50%, transparent 100%);
+    background-size: 250px 250px;
+    animation: estrellasBrillo 5s ease-in-out infinite alternate;
+}
+
+#particulas {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.particula {
+    position: absolute;
+    bottom: -20px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--dorado-claro);
+    box-shadow: 0 0 12px var(--dorado);
+    animation: subirParticula linear infinite;
+}
+
+
+/* ==========================================
+   3. CONTENEDOR PRINCIPAL
+========================================== */
+
+.contenedor-principal {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 45px 20px 25px;
+}
+
+
+/* ==========================================
+   4. ENCABEZADO
+========================================== */
+
+.encabezado {
+    width: 100%;
+    text-align: center;
+    animation: aparecer 1.5s ease;
+}
+
+.etiqueta-superior {
+    color: var(--dorado);
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    font-weight: bold;
+}
+
+
+/* ==========================================
+   5. PRESENTACION
+========================================== */
+
+.presentacion {
+    width: 100%;
+    max-width: 850px;
+    text-align: center;
+    margin: 60px auto;
+    animation: subir 1.5s ease;
+}
+
+.decoracion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    margin-bottom: 30px;
+    color: var(--dorado);
+    font-size: 25px;
+}
+
+.decoracion span:nth-child(2) {
+    font-size: 38px;
+    animation: girar 8s linear infinite;
+}
+
+
+/* ==========================================
+   6. TITULO PRINCIPAL
+========================================== */
+
+h1 {
+    color: var(--blanco);
+    font-size: clamp(42px, 8vw, 85px);
+    font-weight: normal;
+    line-height: 1.15;
+    letter-spacing: 1px;
+    text-shadow: 0 0 30px #e8bd6530;
+}
+
+h1 span {
+    display: block;
+    color: var(--dorado-claro);
+    font-style: italic;
+    margin-top: 8px;
+}
+
+
+/* ==========================================
+   7. SEPARADOR DECORATIVO
+========================================== */
+
+.separador {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 35px auto;
+}
+
+.separador span {
+    width: 75px;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--dorado)
+    );
+}
+
+.separador span:last-child {
+    transform: rotate(180deg);
+}
+
+.separador i {
+    color: var(--dorado);
+    font-size: 19px;
+}
+
+
+/* ==========================================
+   8. MENSAJES
+========================================== */
+
+.mensaje-inicial {
+    max-width: 590px;
+    margin: auto;
+    color: var(--blanco);
+    font-size: clamp(17px, 3vw, 22px);
+    line-height: 1.8;
+    letter-spacing: 0.5px;
+}
+
+.mensaje-secundario {
+    margin-top: 22px;
+    color: var(--texto-suave);
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   9. BOTON PRINCIPAL
+========================================== */
+
+.boton-comenzar {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 45px;
+    padding: 17px 32px;
+    border: 1px solid var(--dorado);
+    border-radius: 3px;
+    background: linear-gradient(
+        135deg,
+        #e8bd65,
+        #c99a45
+    );
+    color: #101827;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 0 25px #e8bd6530;
+    transition: all 0.4s ease;
+}
+
+.boton-comenzar span {
+    font-size: 16px;
+}
+
+.boton-comenzar:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 35px #e8bd6570;
+    background: var(--dorado-claro);
+}
+
+
+/* ==========================================
+   10. PIE DE PAGINA
+========================================== */
+
+.pie-pagina {
+    width: 100%;
+    text-align: center;
+    padding-top: 25px;
+    color: var(--texto-suave);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.anio-footer {
+    margin-top: 5px;
+    color: var(--dorado);
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+
+/* ==========================================
+   11. ANIMACIONES
+========================================== */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes subir {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes estrellasBrillo {
+    from {
+        opacity: 0.4;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes girar {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes subirParticula {
+    from {
+        transform: translateY(0);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.9;
+    }
+
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+
+/* ==========================================
+   12. DISEÑO PARA CELULARES
+========================================== */
+
+@media (max-width: 600px) {
+
+    .contenedor-principal {
+        padding: 35px 20px 20px;
+    }
+
+    .etiqueta-superior {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .presentacion {
+        margin: 45px auto;
+    }
+
+    .decoracion {
+        gap: 25px;
+    }
+
+    .mensaje-inicial {
+        font-size: 17px;
+    }
+
+    .mensaje-secundario {
+        font-size: 14px;
+    }
+
+    .boton-comenzar {
+        padding: 16px 22px;
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .anio-footer {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+}
